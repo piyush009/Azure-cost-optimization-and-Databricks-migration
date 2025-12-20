@@ -70,16 +70,20 @@ resource "azurerm_data_factory_linked_service_azure_blob_storage" "adls_linked_s
 
 ## Cost Optimization Details
 
-### 1. ADF Pricing Tiers
-- **Standard (Recommended for PoC)**: Pay-per-use
-  - $0.001 per data movement operation
-  - $0.005 per pipeline activity run
-  - $0.25 per hour of IR runtime
+### 1. ADF Cost Components
+- **Azure IR Runtime**: $0.25/hour
+  - Billed per hour of usage
+  - Auto-pause when not in use
+  - **Estimated Monthly (50 hours)**: ~$12.50
 
-- **Premium**: 2-3x more expensive
-  - Higher throughput
-  - Advanced monitoring
-  - Only needed for enterprise workloads
+- **Activity Runs**: $10.00 per 10,000 runs
+  - Pipeline activities
+  - Data flow activities
+  - **Estimated Monthly (10,000 runs)**: ~$10.00
+
+- **DIU Hours**: $0.25/DIU/hour
+  - Data Integration Units for data movement
+  - **Estimated Monthly (10 DIU-hours)**: ~$2.50
 
 ### 2. Integration Runtime Sizing
 - **Node Size**:
@@ -105,10 +109,12 @@ resource "azurerm_data_factory_linked_service_azure_blob_storage" "adls_linked_s
 
 | Component | Configuration | Estimated Cost |
 |-----------|---------------|----------------|
-| ADF Pipeline Runs | 100 pipeline activities/day | $15 |
-| Data Movement | 100GB data processed | $0.10 |
-| Integration Runtime | 40 hours/month | $4 |
-| **Total** | | **~$20** |
+| Azure IR Runtime | 50 hours | $12.50 |
+| Activity Runs | 10,000 runs | $10.00 |
+| DIU Hours | 10 hours | $2.50 |
+| Pipeline Hours | 10 hours | $0.05 |
+| External Pipeline Hours | 10 hours | $0.01 |
+| **Total** | | **~$25.06** |
 
 ## Cleanup
 

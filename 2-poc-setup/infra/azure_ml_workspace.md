@@ -71,7 +71,8 @@ resource "azurerm_machine_learning_compute_cluster" "training_cluster" {
 ## Cost Optimization Details
 
 ### 1. Workspace SKU
-- **Basic (Recommended for PoC)**: $50/month
+- **Basic (Recommended for PoC)**: $0/month
+  - No direct workspace charge
   - Includes all core ML capabilities
   - No SLA (sufficient for PoC)
 - **Enterprise**: $200+/month
@@ -80,20 +81,21 @@ resource "azurerm_machine_learning_compute_cluster" "training_cluster" {
 
 ### 2. Compute Instance
 - **Size Selection**:
-  - `Standard_DS2_v2` (Recommended for PoC): $0.20/hour
-    - 2 vCPUs, 7GB RAM
-    - Sufficient for development and testing
-  - `Standard_DS3_v2`: $0.40/hour (2x cost)
+  - `Standard_DS3_v2`: $0.272/hour
     - 4 vCPUs, 14GB RAM
-    - Only needed for larger models
+    - Recommended for development and testing
+  - **Estimated Monthly (70 hours)**: ~$19
 
 ### 3. Compute Cluster
-- **Low Priority VMs**: 60-80% cheaper than dedicated
-  - Can be preempted with 30-second notice
-  - Ideal for batch scoring and training
+- **Low Priority VMs**: 
+  - `Standard_D4_v3`: $0.24/hour (60-80% cheaper than dedicated)
+    - 4 vCPUs, 16GB RAM
+    - Can be preempted with 30-second notice
+    - Ideal for batch scoring and training
 - **Auto-scaling**:
   - Scale to 0 when not in use
   - Scale up based on workload
+  - **Estimated Monthly (100-200 node-hours)**: ~$24-48
 
 ### 4. Storage
 - **Standard_LRS (Recommended for PoC)**: $0.018/GB/month
@@ -105,13 +107,12 @@ resource "azurerm_machine_learning_compute_cluster" "training_cluster" {
 
 ## Estimated Monthly Cost (PoC)
 
-| Resource | Size | Estimated Cost |
-|----------|------|----------------|
-| Workspace | Basic | $50 |
-| Compute Instance (DS2_v2, 4h/day) | 2 vCPU, 7GB | ~$25 |
-| Compute Cluster (Low Priority) | 2x DS3_v2, 20h | ~$30 |
-| Storage | 100GB | ~$1.80 |
-| **Total** | | **~$107** |
+| Resource | Configuration | Estimated Cost |
+|----------|---------------|----------------|
+| Azure ML Workspace | Basic | $0 |
+| Compute Instance | DS3_v2 (70 hrs) | ~$19 |
+| Spark Cluster | D4_v3 (100-200 node-hrs) | ~$24-48 |
+| **Total** | | **~$43-67** |
 
 ## Cleanup
 
