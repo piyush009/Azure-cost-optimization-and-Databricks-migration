@@ -1,0 +1,23 @@
+{
+  "name": "kafka-to-eventhub-mm2",
+  "config": {
+    "connector.class": "org.apache.kafka.connect.mirror.MirrorSourceConnector",
+    "tasks.max": "1",
+    "source.cluster.alias": "source",
+    "target.cluster.alias": "target",
+    "topics": "YOUR_TOPIC_NAME",
+    "source.bootstrap.servers": "YOUR_KAFKA_BOOTSTRAP_SERVERS",
+    "source.security.protocol": "PLAINTEXT",
+    "source.sasl.mechanism": "PLAIN",
+    "source.sasl.jaas.config": "org.apache.kafka.common.security.plain.PlainLoginModule required username=\"<KAFKA_USERNAME>\" password=\"<KAFKA_PASSWORD>\";",
+ 
+    "target.bootstrap.servers": "YOUR_EVENTHUB_NAMESPACE.servicebus.windows.net:9093",
+    "target.security.protocol": "SASL_SSL",
+    "target.sasl.mechanism": "PLAIN",
+    "target.sasl.jaas.config": "org.apache.kafka.common.security.plain.PlainLoginModule required username=\"$ConnectionString\" password=\"YOUR_EVENTHUB_CONNECTION_STRING\";",
+    "target.client.dns.lookup": "use_all_dns_ips",
+ 
+    "replication.policy.class": "org.apache.kafka.connect.mirror.IdentityReplicationPolicy"
+  }
+}
+

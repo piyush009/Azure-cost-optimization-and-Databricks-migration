@@ -9,6 +9,7 @@ This directory contains sample workloads demonstrating how to migrate from Datab
 - `etl-example/` - ETL workload migration example
 - `ml-training-example/` - ML training job migration example
 - `batch-processing-example/` - Batch processing migration example
+- `kafka-eventhub-migration/` - Kafka to Azure Event Hubs migration using MirrorMaker 2
 
 ## Migration Examples
 
@@ -23,6 +24,12 @@ This directory contains sample workloads demonstrating how to migrate from Datab
 ### 3. Batch Processing
 - **Databricks**: Scheduled notebook jobs
 - **Azure**: ADF pipelines with Azure ML compute
+
+### 4. Kafka to Event Hubs Migration
+- **Source**: On-premises Kafka cluster (CDC data from SQL Server)
+- **Target**: Azure Event Hubs (Kafka-compatible endpoint)
+- **Tool**: Kafka MirrorMaker 2 (MM2)
+- **Use Case**: Stream CDC events from SQL Server to Azure for analytics/ML
 
 ## Usage
 
