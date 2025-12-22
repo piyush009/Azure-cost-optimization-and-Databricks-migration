@@ -1,0 +1,35 @@
+# Example Terraform variables file
+# Copy this to terraform.tfvars and update with your values
+
+project_name = "databricks-migration"
+environment  = "poc"
+location      = "West Europe"  # Netherlands - GDPR compliant, EU data residency
+
+# Azure ML Configuration
+ml_workspace_name           = "aml-ws"
+ml_compute_instance_size    = "Standard_DS3_v2"
+ml_compute_cluster_vm_size  = "Standard_D4_v3"
+ml_compute_cluster_min_nodes = 0
+ml_compute_cluster_max_nodes = 2
+
+# Azure Data Factory Configuration
+adf_name         = "adf"
+adf_ir_node_size = "Standard_D2_v3"
+adf_ir_node_count = 1
+
+# Event Hubs Configuration
+event_hubs_namespace_name = "evhns"
+event_hubs_sku            = "Standard"
+event_hubs_capacity       = 1
+
+# Networking Configuration
+vnet_address_space = ["10.0.0.0/16"]
+enable_private_endpoints = false
+
+# Common Tags
+common_tags = {
+  ManagedBy  = "Terraform"
+  CostCenter = "R&D"
+  Project    = "Databricks-Migration"
+}
+

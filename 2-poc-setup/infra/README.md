@@ -2,6 +2,18 @@
 
 This directory contains Terraform templates and detailed guides for provisioning Azure resources for the Databricks to Azure migration PoC.
 
+## 📖 Comprehensive Resource Configuration Guide
+
+**👉 [RESOURCE_CONFIGURATION_GUIDE.md](RESOURCE_CONFIGURATION_GUIDE.md)** - **START HERE!**
+
+This comprehensive guide explains:
+- All resources being created for PoC
+- Every field/option chosen and why
+- Cost impact of each choice
+- Production configuration recommendations
+- Cost comparison: PoC vs Production
+- Cost optimization strategies
+
 ## Resource Provisioning Guides
 
 1. [Azure ML Workspace](azure_ml_workspace.md)

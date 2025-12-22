@@ -1,0 +1,21 @@
+// Cost Analysis Query for Azure Monitor
+// Analyze costs by resource type and service
+
+AzureActivity
+| where OperationName contains "write" or OperationName contains "create"
+| summarize count() by ResourceType, bin(TimeGenerated, 1d)
+| render timechart
+
+// Cost by service
+Usage
+| where TimeGenerated >= ago(30d)
+| summarize TotalCost = sum(Quantity * UnitPrice) by ResourceType
+| order by TotalCost desc
+| render barchart
+
+// Daily cost trend
+Usage
+| where TimeGenerated >= ago(30d)
+| summarize DailyCost = sum(Quantity * UnitPrice) by bin(TimeGenerated, 1d)
+| render timechart
+

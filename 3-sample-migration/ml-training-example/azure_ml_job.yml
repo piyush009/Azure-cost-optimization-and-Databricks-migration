@@ -1,0 +1,27 @@
+# Azure ML Job Definition
+$schema: https://azuremlschemas.azureedge.net/latest/commandJob.schema.json
+
+command: python azure_ml_training.py --data-path sales_data/train.csv --n-estimators 100 --max-depth 10
+
+code: .
+environment: azureml:sklearn-env:1
+
+compute: azureml:training-cluster
+
+inputs:
+  data:
+    type: uri_file
+    path: azureml://datastores/workspaceblobstore/paths/sales_data/train.csv
+
+outputs:
+  model:
+    type: uri_folder
+    path: azureml://datastores/workspaceblobstore/paths/models/
+
+experiment_name: sales-prediction
+description: Train sales prediction model
+
+tags:
+  project: databricks-migration
+  type: ml-training
+
