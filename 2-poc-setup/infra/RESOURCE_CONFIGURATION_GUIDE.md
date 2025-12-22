@@ -7,7 +7,7 @@ This document provides a comprehensive guide to **ALL fields** available for eac
 **This guide uses pricing for the West Europe region.** Azure pricing varies by region, and the costs shown here are specific to **West Europe (Netherlands)**. 
 
 - **Regional Variations**: Prices can vary by 5-15% between regions
-- **Currency**: All prices are in **USD** (approximate EUR equivalent: multiply by ~0.92)
+- **Currency**: All prices are in **USD**
 - **Pricing Date**: Based on 2024-2025 Azure pricing
 - **Verify Current Prices**: Always check [Azure Pricing Calculator](https://azure.microsoft.com/pricing/calculator/) for the most current West Europe pricing
 
@@ -90,10 +90,12 @@ This document provides a comprehensive guide to **ALL fields** available for eac
 - **Difference**: +$200/month for production
 
 #### 5. `application_insights_id`
-- **PoC**: Reference to Application Insights resource
+- **PoC**: Reference to existing Application Insights resource (if available) or create new
 - **Production**: Same, but with extended retention
 - **Why**: Required for logging, monitoring, and diagnostics
-- **Cost Impact**: See Application Insights section
+- **Cost Impact**: 
+  - **If using existing**: $0 (already paid for)
+  - **If creating new**: See Application Insights section
 
 #### 6. `key_vault_id`
 - **PoC**: Reference to Key Vault resource
@@ -102,10 +104,12 @@ This document provides a comprehensive guide to **ALL fields** available for eac
 - **Cost Impact**: See Key Vault section
 
 #### 7. `storage_account_id`
-- **PoC**: Reference to Standard LRS storage
+- **PoC**: Reference to existing Storage Account resource (if available) or create new Standard LRS storage
 - **Production**: GRS or ZRS for redundancy
 - **Why**: Required for workspace data storage
-- **Cost Impact**: See Storage Account section
+- **Cost Impact**: 
+  - **If using existing**: $0 (already paid for)
+  - **If creating new**: See Storage Account section
 
 #### 8. `identity` (Object)
 - **PoC**: 
@@ -251,9 +255,9 @@ This document provides a comprehensive guide to **ALL fields** available for eac
   - **PoC**: Sufficient for development, cost-effective
   - **Production**: Better performance, multiple users, larger datasets
 - **Cost Impact (West Europe)**:
-  - DS3_v2: ~€0.25/hour (~$0.27/hour)
-  - DS4_v2: ~€0.50/hour (~$0.54/hour)
-  - DS5_v2: ~€1.00/hour (~$1.09/hour)
+  - DS3_v2: $0.27/hour
+  - DS4_v2: $0.54/hour
+  - DS5_v2: $1.09/hour
 - **Difference**: 2x-4x cost for production
 
 #### 5. `identity` (Object)
@@ -399,9 +403,9 @@ This document provides a comprehensive guide to **ALL fields** available for eac
   - **PoC**: Sufficient for testing, cost-effective
   - **Production**: Better performance, GPU for deep learning
 - **Cost Impact (West Europe)**:
-  - D4_v3: ~€0.22/hour (LowPriority) or ~€0.44/hour (Dedicated)
-  - D8_v3: ~€0.44/hour (LowPriority) or ~€0.88/hour (Dedicated)
-  - NC6s_v3: ~€0.83/hour (GPU, LowPriority)
+  - D4_v3: $0.22/hour (LowPriority) or $0.44/hour (Dedicated)
+  - D8_v3: $0.44/hour (LowPriority) or $0.88/hour (Dedicated)
+  - NC6s_v3: $0.83/hour (GPU, LowPriority)
 - **Difference**: 2x-4x cost for larger VMs
 
 #### 6. `scale_settings` (Object)
@@ -653,13 +657,13 @@ This document provides a comprehensive guide to **ALL fields** available for eac
 - **PoC**: `"Standard"`
 - **Production**: `"Standard"` or `"Premium"`
 - **Why**:
-  - **Basic**: No Kafka support, limited features (~€18/month)
-  - **Standard**: Kafka support, sufficient for most cases (~€28/month per TU in West Europe)
-  - **Premium**: Higher throughput, dedicated clusters (~€134/month base in West Europe)
+  - **Basic**: No Kafka support, limited features ($20/month)
+  - **Standard**: Kafka support, sufficient for most cases ($30/month per TU in West Europe)
+  - **Premium**: Higher throughput, dedicated clusters ($146/month base in West Europe)
 - **Cost Impact (West Europe)**:
-  - Basic: ~€18/month (~$20/month)
-  - Standard: ~€28/month per TU (~$30/month)
-  - Premium: ~€134/month base + ~€0.18/hour per capacity unit (~$146/month base)
+  - Basic: $20/month
+  - Standard: $30/month per TU
+  - Premium: $146/month base + $0.18/hour per capacity unit
 - **Difference**: Premium is 5x more expensive
 
 #### 5. `capacity` (Throughput Units)
@@ -869,6 +873,8 @@ This document provides a comprehensive guide to **ALL fields** available for eac
 
 ## Storage Account - All Fields
 
+> **⚠️ PoC Note**: If you already have a Storage Account in place, you can reference the existing resource instead of creating a new one. In this case, **Storage costs for PoC = $0** as the resource already exists and is being paid for separately.
+
 ### Complete Field List
 
 | Field | Type | Required | Description |
@@ -912,14 +918,16 @@ This document provides a comprehensive guide to **ALL fields** available for eac
 - **Cost Impact**: None
 
 #### 4. `account_tier`
-- **PoC**: `"Standard"`
+- **PoC**: `"Standard"` (or use existing storage - **$0 cost**)
 - **Production**: `"Standard"` or `"Premium"` (for high IOPS)
 - **Why**:
+  - **PoC with existing storage**: No additional cost, reuse existing resource
   - **Standard**: Lower cost, sufficient for most workloads
   - **Premium**: Higher IOPS, lower latency (for high-performance workloads)
 - **Cost Impact (West Europe)**:
-  - Standard: ~€0.017/GB/month (LRS) (~$0.018/GB/month)
-  - Premium: ~€0.050/GB/month (LRS) (~$0.054/GB/month) - 3x more expensive
+  - **Using existing storage**: $0 (already paid for)
+  - **New Standard**: $0.018/GB/month (LRS)
+  - **New Premium**: $0.054/GB/month (LRS) - 3x more expensive
 
 #### 5. `account_replication_type`
 - **PoC**: `"LRS"` (Locally Redundant Storage)
@@ -929,9 +937,9 @@ This document provides a comprehensive guide to **ALL fields** available for eac
   - **GRS**: 6 copies across 2 regions (disaster recovery) - West Europe paired with North Europe
   - **ZRS**: 3 copies across 3 availability zones (high availability)
 - **Cost Impact (West Europe)**:
-  - LRS: ~€0.017/GB/month (~$0.018/GB/month)
-  - GRS: ~€0.033/GB/month (~$0.036/GB/month) - 2x
-  - ZRS: ~€0.022/GB/month (~$0.024/GB/month) - 1.33x
+  - LRS: $0.018/GB/month
+  - GRS: $0.036/GB/month - 2x
+  - ZRS: $0.024/GB/month - 1.33x
 
 #### 6. `account_kind`
 - **PoC**: `"StorageV2"` (default)
@@ -946,8 +954,8 @@ This document provides a comprehensive guide to **ALL fields** available for eac
   - **Hot**: Immediate access, lowest cost for frequent access
   - **Cool**: 50% cheaper, but higher access costs (for archival data)
 - **Cost Impact (West Europe)**:
-  - Hot: ~€0.017/GB/month (LRS) (~$0.018/GB/month)
-  - Cool: ~€0.008/GB/month (LRS) (~$0.009/GB/month) - 50% cheaper storage, but ~€0.009/GB read cost
+  - Hot: $0.018/GB/month (LRS)
+  - Cool: $0.009/GB/month (LRS) - 50% cheaper storage, but $0.009/GB read cost
 
 #### 8. `enable_https_traffic_only`
 - **PoC**: `true` (default, recommended)
@@ -1210,6 +1218,8 @@ This document provides a comprehensive guide to **ALL fields** available for eac
 
 ## Application Insights - All Fields
 
+> **⚠️ PoC Note**: If you already have Application Insights or monitoring resources in place, you can reference the existing resource instead of creating a new one. In this case, **Monitoring costs for PoC = $0** as the resource already exists and is being paid for separately.
+
 ### Complete Field List
 
 | Field | Type | Required | Description |
@@ -1257,14 +1267,16 @@ This document provides a comprehensive guide to **ALL fields** available for eac
 - **Cost Impact**: None
 
 #### 5. `workspace_id`
-- **PoC**: Not set (classic mode)
+- **PoC**: Reference to existing Log Analytics workspace (if available) or not set (classic mode)
 - **Production**: Reference to Log Analytics workspace (workspace mode)
 - **Why**:
+  - **PoC with existing monitoring**: Use existing workspace - **$0 cost**
   - **Classic**: Simpler, but limited features
   - **Workspace Mode**: Better integration, cost optimization (30-50% savings)
 - **Cost Impact**: 
-  - Classic: Standard pricing
-  - Workspace Mode: 30-50% cost reduction
+  - **Using existing monitoring**: $0 (already paid for)
+  - **New Classic**: Standard pricing ($12 for 10GB/month)
+  - **New Workspace Mode**: 30-50% cost reduction
 
 #### 6. `retention_in_days`
 - **PoC**: `90` (default)
@@ -1667,8 +1679,8 @@ security_rule {
 - **Cost Impact**: None
 
 **Private Endpoint Cost (West Europe):**
-- **Per Endpoint**: ~€0.009/hour (~$0.01/hour) = ~€6.70/month (~$7.30/month)
-- **Typical Production Setup**: 5-10 endpoints = ~€33.50-67/month (~$36.50-73/month)
+- **Per Endpoint**: $0.01/hour = $7.30/month
+- **Typical Production Setup**: 5-10 endpoints = $36.50-73/month
 
 ---
 
@@ -1676,17 +1688,22 @@ security_rule {
 
 ### PoC vs Production Cost Comparison (West Europe)
 
-| Resource Category | PoC Monthly (EUR/USD) | Production Monthly (EUR/USD) | Difference |
-|------------------|----------------------|----------------------------|------------|
-| **Compute** | €62 / $67 | €533 / $578 | +€471 / +$511 |
-| **Workspace/Platform** | €0 / $0 | €191 / $207 | +€191 / +$207 |
-| **Data Services** | €28 / $30 | €185 / $200 | +€157 / +$170 |
-| **Storage** | €1.85 / $2 | €37 / $40 | +€35 / +$38 |
-| **Security/Networking** | €0 / $0 | €67 / $73 | +€67 / +$73 |
-| **Monitoring** | €11 / $12 | €100 / $109 | +€89 / +$97 |
-| **Total** | **€125 / $136** | **€1,205 / $1,307** | **+€1,080 / +$1,171** |
+| Resource Category | PoC Monthly (USD) | Production Monthly (USD) | Difference |
+|------------------|------------------|-------------------------|------------|
+| **Compute** | $67 | $578 | +$511 |
+| **Workspace/Platform** | $0 | $207 | +$207 |
+| **Data Services** | $30 | $200 | +$170 |
+| **Storage** | **$0** ⚠️ | $40 | +$40 |
+| **Security/Networking** | $0 | $73 | +$73 |
+| **Monitoring** | **$0** ⚠️ | $109 | +$109 |
+| **Total** | **$97** | **$1,307** | **+$1,210** |
 
-**Note**: Prices shown in both EUR (West Europe) and USD for reference. Actual billing will be in EUR for West Europe region.
+**⚠️ PoC Cost Notes:**
+- **Storage**: $0 - Using existing Storage Account (already in place)
+- **Monitoring**: $0 - Using existing Application Insights/Monitoring (already in place)
+- If creating new Storage/Monitoring resources, add $14 to PoC total
+
+**PoC Cost Savings**: By using existing Storage and Monitoring resources, PoC costs are reduced by **$14 per month** (from $111 to $97).
 
 ### Top 5 Cost Optimization Strategies
 
@@ -1698,8 +1715,8 @@ security_rule {
 
 ### Estimated Optimized Production Cost (West Europe)
 
-With all optimizations: **~€740-830/month (~$800-900/month)** (vs €1,205/month)
-**Savings**: **~€370-465/month (~$400-500/month)** (30-40% reduction)
+With all optimizations: **~$800-900/month** (vs $1,307/month)
+**Savings**: **~$400-500/month** (30-40% reduction)
 
 **West Europe Pricing Notes:**
 - Prices are typically 5-10% higher than US East region
