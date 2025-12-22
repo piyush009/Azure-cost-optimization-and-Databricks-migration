@@ -1,5 +1,5 @@
 # Ignore configuration files with sensitive data
-mm2-connector-config.json
+mm2-connector-config*.json
 
 # Keep template files
 !mm2-connector-config-template.json

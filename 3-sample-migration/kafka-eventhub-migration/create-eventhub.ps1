@@ -4,7 +4,7 @@
 param(
     [string]$ResourceGroup = "RWG-ML-POC",
     [string]$Namespace = "rwg-ml-poc",
-    [string]$TopicName = "tos.SparcsN4_T2.dbo.argo_carrier_visit",
+    [string]$TopicName = "tos.SparcsN4_T2.dbo.ref_bizunit_master",
     [int]$PartitionCount = 2,
     [int]$MessageRetention = 1
 )
