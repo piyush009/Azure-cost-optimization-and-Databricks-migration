@@ -27,6 +27,10 @@ Quick reference guides for each resource with consolidated PoC vs Production par
 7. **[Application Insights Parameters](APPLICATION_INSIGHTS_PARAMETERS_GUIDE.md)** - Monitoring configuration
 8. **[Networking Parameters](NETWORKING_PARAMETERS_GUIDE.md)** - VNet, NSG, Private Endpoints configuration
 
+## Additional Guides
+
+- **[Kafka Streaming with Event Hubs](KAFKA_EVENT_HUBS_GUIDE.md)** - How to stream Kafka data through Event Hubs
+
 ## Resource Provisioning Guides
 
 1. [Azure ML Workspace](azure_ml_workspace.md)

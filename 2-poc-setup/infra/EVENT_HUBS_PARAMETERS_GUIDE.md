@@ -2,6 +2,8 @@
 
 This document provides a consolidated guide for all Event Hubs namespace and Event Hub parameters for both PoC and Production environments.
 
+> **📖 Kafka Streaming Guide**: For detailed instructions on how to stream Kafka data through Event Hubs, see [Kafka Event Hubs Guide](KAFKA_EVENT_HUBS_GUIDE.md).
+
 ## Event Hubs Namespace Parameters
 
 ### Complete Parameter List
