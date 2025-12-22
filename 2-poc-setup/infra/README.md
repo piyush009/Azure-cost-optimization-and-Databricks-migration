@@ -14,6 +14,19 @@ This comprehensive guide explains:
 - Cost comparison: PoC vs Production
 - Cost optimization strategies
 
+## 📋 Individual Resource Parameter Guides
+
+Quick reference guides for each resource with consolidated PoC vs Production parameters:
+
+1. **[Event Hubs Parameters](EVENT_HUBS_PARAMETERS_GUIDE.md)** - Event Hubs namespace and hub configuration
+2. **[Azure ML Workspace Parameters](AZURE_ML_WORKSPACE_PARAMETERS_GUIDE.md)** - ML workspace configuration
+3. **[Azure ML Compute Parameters](AZURE_ML_COMPUTE_PARAMETERS_GUIDE.md)** - Compute instance and cluster configuration
+4. **[Azure Data Factory Parameters](AZURE_DATA_FACTORY_PARAMETERS_GUIDE.md)** - ADF and Integration Runtime configuration
+5. **[Storage Account Parameters](STORAGE_ACCOUNT_PARAMETERS_GUIDE.md)** - Storage account configuration
+6. **[Key Vault Parameters](KEY_VAULT_PARAMETERS_GUIDE.md)** - Key Vault configuration
+7. **[Application Insights Parameters](APPLICATION_INSIGHTS_PARAMETERS_GUIDE.md)** - Monitoring configuration
+8. **[Networking Parameters](NETWORKING_PARAMETERS_GUIDE.md)** - VNet, NSG, Private Endpoints configuration
+
 ## Resource Provisioning Guides
 
 1. [Azure ML Workspace](azure_ml_workspace.md)

@@ -124,7 +124,8 @@ Capture Destination: ADLS Gen2 storage account
 
 | Component | Cost |
 |-----------|------|
-| Standard Namespace (1 TU) | $30/month |
+| Namespace (base cost) | $0/month |
+| Throughput Units (1 TU × $30) | $30/month |
 | Ingress (10GB/month) | $0.10 |
 | Egress (20GB/month) | $0.20 |
 | Retention (1 day, included) | $0 |
@@ -135,7 +136,8 @@ Capture Destination: ADLS Gen2 storage account
 #### Standard Tier Production:
 | Component | Cost |
 |-----------|------|
-| Standard Namespace (5 TUs) | $150/month |
+| Namespace (base cost) | $0/month |
+| Throughput Units (5 TUs × $30) | $150/month |
 | Retention (7 days, 100GB) | $7.70/month |
 | Capture Storage | $2-5/month |
 | Data Transfer | $5-10/month |
@@ -145,12 +147,14 @@ Capture Destination: ADLS Gen2 storage account
 #### Premium Tier Production:
 | Component | Cost |
 |-----------|------|
-| Premium Namespace Base | $146/month |
+| Premium Namespace (base cost) | $0/month |
 | Capacity Units (2-4) | $0.20/hour × 730 hours = $146-292/month |
 | Retention (90 days, 500GB) | $38.50/month |
 | Capture Storage | $5-10/month |
 | Private Endpoints (1-2) | $7.30-14.60/month |
-| **Total** | **~$343-462/month** |
+| **Total** | **~$192-348/month** |
+
+**Note**: Premium tier pricing structure is different - you pay per capacity unit per hour, not a fixed monthly base fee.
 
 ---
 
@@ -166,7 +170,7 @@ Capture Destination: ADLS Gen2 storage account
 - TLS: `1.2`
 - Local Auth: `Enabled`
 - Network: `Public access`
-- **Cost: $30/month**
+- **Cost: $0 (namespace) + $30 (1 TU) = $30/month**
 
 **Event Hub:**
 - Partitions: `2`
@@ -184,7 +188,8 @@ Capture Destination: ADLS Gen2 storage account
 - TLS: `1.2`
 - Local Auth: `Disabled` (Azure AD only)
 - Network: `Private access` (with Private Endpoints)
-- **Cost: $150-400/month**
+- **Cost: $0 (namespace) + $150-300 (5-10 TUs) = $150-300/month (Standard)**
+- **Cost: $0 (namespace) + $146-292 (capacity units) = $146-292/month (Premium)**
 
 **Event Hub:**
 - Partitions: `8-32`

@@ -1706,8 +1706,8 @@ security_rule {
 **Data Services Breakdown (Event Hubs):**
 
 **PoC - $30/month:**
-- Event Hubs Namespace (Standard SKU): $30/month
-  - 1 Throughput Unit (TU) = $30/month
+- Event Hubs Namespace (base cost): $0/month
+- Throughput Units (1 TU × $30): $30/month
   - 1MB/s ingress, 2MB/s egress capacity
   - 1-day message retention (included)
   - Kafka protocol enabled
@@ -1716,8 +1716,8 @@ security_rule {
   - **Total: ~$30/month**
 
 **Production - $200/month:**
-- Event Hubs Namespace (Standard SKU): $150/month
-  - 5 Throughput Units (TUs) = $30/month × 5 = $150/month
+- Event Hubs Namespace (base cost): $0/month
+- Throughput Units (5 TUs × $30): $150/month
   - 5MB/s ingress, 10MB/s egress capacity
   - 7-day message retention = ~$7.70/month additional (for 100GB retention)
   - Kafka protocol enabled
