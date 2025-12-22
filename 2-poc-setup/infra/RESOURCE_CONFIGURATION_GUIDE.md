@@ -2,6 +2,21 @@
 
 This document provides a comprehensive guide to **ALL fields** available for each Azure resource, explaining what to choose, why, and the cost implications for both PoC and Production environments.
 
+## 📋 Quick Reference: Individual Parameter Guides
+
+For consolidated parameter summaries with PoC vs Production quick reference tables, see the individual guides:
+
+- **[Event Hubs Parameters Guide](EVENT_HUBS_PARAMETERS_GUIDE.md)** - Quick reference for Event Hubs configuration
+- **[Azure ML Workspace Parameters Guide](AZURE_ML_WORKSPACE_PARAMETERS_GUIDE.md)** - Quick reference for ML workspace
+- **[Azure ML Compute Parameters Guide](AZURE_ML_COMPUTE_PARAMETERS_GUIDE.md)** - Quick reference for compute resources
+- **[Azure Data Factory Parameters Guide](AZURE_DATA_FACTORY_PARAMETERS_GUIDE.md)** - Quick reference for ADF
+- **[Storage Account Parameters Guide](STORAGE_ACCOUNT_PARAMETERS_GUIDE.md)** - Quick reference for storage
+- **[Key Vault Parameters Guide](KEY_VAULT_PARAMETERS_GUIDE.md)** - Quick reference for Key Vault
+- **[Application Insights Parameters Guide](APPLICATION_INSIGHTS_PARAMETERS_GUIDE.md)** - Quick reference for monitoring
+- **[Networking Parameters Guide](NETWORKING_PARAMETERS_GUIDE.md)** - Quick reference for networking
+
+> **Note**: This comprehensive guide provides detailed field-by-field explanations. The individual parameter guides above provide quick reference tables and consolidated summaries.
+
 ## ⚠️ Important: Regional Pricing Note
 
 **This guide uses pricing for the West Europe region.** Azure pricing varies by region, and the costs shown here are specific to **West Europe (Netherlands)**. 
@@ -19,22 +34,24 @@ This document provides a comprehensive guide to **ALL fields** available for eac
 
 ## Table of Contents
 
-1. [Azure ML Workspace - All Fields](#azure-ml-workspace---all-fields)
-2. [Azure ML Compute Instance - All Fields](#azure-ml-compute-instance---all-fields)
-3. [Azure ML Compute Cluster - All Fields](#azure-ml-compute-cluster---all-fields)
-4. [Azure Data Factory - All Fields](#azure-data-factory---all-fields)
-5. [Event Hubs Namespace - All Fields](#event-hubs-namespace---all-fields)
-6. [Event Hub - All Fields](#event-hub---all-fields)
-7. [Storage Account - All Fields](#storage-account---all-fields)
-8. [Key Vault - All Fields](#key-vault---all-fields)
-9. [Application Insights - All Fields](#application-insights---all-fields)
-10. [Virtual Network - All Fields](#virtual-network---all-fields)
-11. [Network Security Group - All Fields](#network-security-group---all-fields)
-12. [Private Endpoint - All Fields](#private-endpoint---all-fields)
+1. [Azure ML Workspace - All Fields](#azure-ml-workspace---all-fields) - [Quick Reference](AZURE_ML_WORKSPACE_PARAMETERS_GUIDE.md)
+2. [Azure ML Compute Instance - All Fields](#azure-ml-compute-instance---all-fields) - [Quick Reference](AZURE_ML_COMPUTE_PARAMETERS_GUIDE.md#azure-ml-compute-instance-parameters)
+3. [Azure ML Compute Cluster - All Fields](#azure-ml-compute-cluster---all-fields) - [Quick Reference](AZURE_ML_COMPUTE_PARAMETERS_GUIDE.md#azure-ml-compute-cluster-parameters)
+4. [Azure Data Factory - All Fields](#azure-data-factory---all-fields) - [Quick Reference](AZURE_DATA_FACTORY_PARAMETERS_GUIDE.md)
+5. [Event Hubs Namespace - All Fields](#event-hubs-namespace---all-fields) - [Quick Reference](EVENT_HUBS_PARAMETERS_GUIDE.md#event-hubs-namespace-parameters)
+6. [Event Hub - All Fields](#event-hub---all-fields) - [Quick Reference](EVENT_HUBS_PARAMETERS_GUIDE.md#event-hub-topic-parameters)
+7. [Storage Account - All Fields](#storage-account---all-fields) - [Quick Reference](STORAGE_ACCOUNT_PARAMETERS_GUIDE.md)
+8. [Key Vault - All Fields](#key-vault---all-fields) - [Quick Reference](KEY_VAULT_PARAMETERS_GUIDE.md)
+9. [Application Insights - All Fields](#application-insights---all-fields) - [Quick Reference](APPLICATION_INSIGHTS_PARAMETERS_GUIDE.md)
+10. [Virtual Network - All Fields](#virtual-network---all-fields) - [Quick Reference](NETWORKING_PARAMETERS_GUIDE.md#virtual-network-parameters)
+11. [Network Security Group - All Fields](#network-security-group---all-fields) - [Quick Reference](NETWORKING_PARAMETERS_GUIDE.md#network-security-group-parameters)
+12. [Private Endpoint - All Fields](#private-endpoint---all-fields) - [Quick Reference](NETWORKING_PARAMETERS_GUIDE.md#private-endpoint-parameters)
 
 ---
 
 ## Azure ML Workspace - All Fields
+
+> **📋 Quick Reference**: See [Azure ML Workspace Parameters Guide](AZURE_ML_WORKSPACE_PARAMETERS_GUIDE.md) for consolidated PoC vs Production parameter tables and cost summaries.
 
 ### Complete Field List
 
@@ -211,6 +228,8 @@ This document provides a comprehensive guide to **ALL fields** available for eac
 
 ## Azure ML Compute Instance - All Fields
 
+> **📋 Quick Reference**: See [Azure ML Compute Parameters Guide](AZURE_ML_COMPUTE_PARAMETERS_GUIDE.md#azure-ml-compute-instance-parameters) for consolidated PoC vs Production parameter tables and cost summaries.
+
 ### Complete Field List
 
 | Field | Type | Required | Description |
@@ -347,6 +366,8 @@ This document provides a comprehensive guide to **ALL fields** available for eac
 ---
 
 ## Azure ML Compute Cluster - All Fields
+
+> **📋 Quick Reference**: See [Azure ML Compute Parameters Guide](AZURE_ML_COMPUTE_PARAMETERS_GUIDE.md#azure-ml-compute-cluster-parameters) for consolidated PoC vs Production parameter tables and cost summaries.
 
 ### Complete Field List
 
@@ -493,6 +514,8 @@ This document provides a comprehensive guide to **ALL fields** available for eac
 
 ## Azure Data Factory - All Fields
 
+> **📋 Quick Reference**: See [Azure Data Factory Parameters Guide](AZURE_DATA_FACTORY_PARAMETERS_GUIDE.md) for consolidated PoC vs Production parameter tables and cost summaries.
+
 ### Complete Field List
 
 | Field | Type | Required | Description |
@@ -613,6 +636,8 @@ This document provides a comprehensive guide to **ALL fields** available for eac
 ---
 
 ## Event Hubs Namespace - All Fields
+
+> **📋 Quick Reference**: See [Event Hubs Parameters Guide](EVENT_HUBS_PARAMETERS_GUIDE.md#event-hubs-namespace-parameters) for consolidated PoC vs Production parameter tables and cost summaries.
 
 ### Complete Field List
 
@@ -770,6 +795,8 @@ This document provides a comprehensive guide to **ALL fields** available for eac
 
 ## Event Hub - All Fields
 
+> **📋 Quick Reference**: See [Event Hubs Parameters Guide](EVENT_HUBS_PARAMETERS_GUIDE.md#event-hub-topic-parameters) for consolidated PoC vs Production parameter tables and cost summaries.
+
 ### Complete Field List
 
 | Field | Type | Required | Description |
@@ -874,6 +901,8 @@ This document provides a comprehensive guide to **ALL fields** available for eac
 ## Storage Account - All Fields
 
 > **⚠️ PoC Note**: If you already have a Storage Account in place, you can reference the existing resource instead of creating a new one. In this case, **Storage costs for PoC = $0** as the resource already exists and is being paid for separately.
+
+> **📋 Quick Reference**: See [Storage Account Parameters Guide](STORAGE_ACCOUNT_PARAMETERS_GUIDE.md) for consolidated PoC vs Production parameter tables and cost summaries.
 
 ### Complete Field List
 
@@ -1072,6 +1101,8 @@ This document provides a comprehensive guide to **ALL fields** available for eac
 
 ## Key Vault - All Fields
 
+> **📋 Quick Reference**: See [Key Vault Parameters Guide](KEY_VAULT_PARAMETERS_GUIDE.md) for consolidated PoC vs Production parameter tables and cost summaries.
+
 ### Complete Field List
 
 | Field | Type | Required | Description |
@@ -1219,6 +1250,8 @@ This document provides a comprehensive guide to **ALL fields** available for eac
 ## Application Insights - All Fields
 
 > **⚠️ PoC Note**: If you already have Application Insights or monitoring resources in place, you can reference the existing resource instead of creating a new one. In this case, **Monitoring costs for PoC = $0** as the resource already exists and is being paid for separately.
+
+> **📋 Quick Reference**: See [Application Insights Parameters Guide](APPLICATION_INSIGHTS_PARAMETERS_GUIDE.md) for consolidated PoC vs Production parameter tables and cost summaries.
 
 ### Complete Field List
 
@@ -1368,6 +1401,8 @@ This document provides a comprehensive guide to **ALL fields** available for eac
 
 ## Virtual Network - All Fields
 
+> **📋 Quick Reference**: See [Networking Parameters Guide](NETWORKING_PARAMETERS_GUIDE.md#virtual-network-parameters) for consolidated PoC vs Production parameter tables and cost summaries.
+
 ### Complete Field List
 
 | Field | Type | Required | Description |
@@ -1475,6 +1510,8 @@ This document provides a comprehensive guide to **ALL fields** available for eac
 ---
 
 ## Network Security Group - All Fields
+
+> **📋 Quick Reference**: See [Networking Parameters Guide](NETWORKING_PARAMETERS_GUIDE.md#network-security-group-parameters) for consolidated PoC vs Production parameter tables and cost summaries.
 
 ### Complete Field List
 
@@ -1601,6 +1638,8 @@ security_rule {
 
 ## Private Endpoint - All Fields
 
+> **📋 Quick Reference**: See [Networking Parameters Guide](NETWORKING_PARAMETERS_GUIDE.md#private-endpoint-parameters) for consolidated PoC vs Production parameter tables and cost summaries.
+
 ### Complete Field List
 
 | Field | Type | Required | Description |
@@ -1685,6 +1724,8 @@ security_rule {
 ---
 
 ## Summary: Key Cost Drivers
+
+> **📋 Quick Reference**: For detailed cost breakdowns by resource, see the individual parameter guides listed at the top of this document.
 
 ### PoC vs Production Cost Comparison (West Europe)
 
