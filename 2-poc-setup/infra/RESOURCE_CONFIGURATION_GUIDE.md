@@ -1703,6 +1703,35 @@ security_rule {
 - **Monitoring**: $0 - Using existing Application Insights/Monitoring (already in place)
 - If creating new Storage/Monitoring resources, add $14 to PoC total
 
+**Data Services Breakdown (Event Hubs):**
+
+**PoC - $30/month:**
+- Event Hubs Namespace (Standard SKU): $30/month
+  - 1 Throughput Unit (TU) = $30/month
+  - 1MB/s ingress, 2MB/s egress capacity
+  - 1-day message retention (included)
+  - Kafka protocol enabled
+  - Auto-inflate disabled (prevents cost spikes)
+  - Minimal data ingress/egress (~10GB ingress, ~20GB egress = $0.30)
+  - **Total: ~$30/month**
+
+**Production - $200/month:**
+- Event Hubs Namespace (Standard SKU): $150/month
+  - 5 Throughput Units (TUs) = $30/month × 5 = $150/month
+  - 5MB/s ingress, 10MB/s egress capacity
+  - 7-day message retention = ~$7.70/month additional (for 100GB retention)
+  - Kafka protocol enabled
+  - Auto-inflate enabled (up to 10 TUs for scaling)
+  - Capture enabled (archive to ADLS) = ~$2-5/month storage
+  - Higher data ingress/egress volumes = ~$5-10/month
+  - **Total: ~$200/month**
+
+**Key Differences:**
+- **Throughput Units**: 1 TU (PoC) vs 5 TUs (Production) = 5x base cost
+- **Retention**: 1 day (PoC) vs 7 days (Production) = additional storage costs
+- **Capture**: Disabled (PoC) vs Enabled (Production) = additional storage
+- **Auto-inflate**: Disabled (PoC) vs Enabled (Production) = automatic scaling capability
+
 **PoC Cost Savings**: By using existing Storage and Monitoring resources, PoC costs are reduced by **$14 per month** (from $111 to $97).
 
 ### Top 5 Cost Optimization Strategies
